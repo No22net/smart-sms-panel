@@ -1,0 +1,89 @@
+ADMIN SMART PROMO USE LICENSE, VERSION 1.0
+
+Copyright (c) 2026 No22net (github.com/No22net). All rights reserved.
+
+This is a source-available license. It is NOT an open-source license.
+You may USE the Software in your projects. You may NOT republish it.
+
+In case of any difference between this English text and the Persian
+translation (LICENSE.fa.md), the English text prevails.
+
+1. DEFINITIONS
+   "Software": all files in this package or repository, including SKILL.md,
+   the references, scripts, assets, templates, tests and documentation.
+   "Derivative": any work that copies, translates, adapts, summarizes,
+   paraphrases, restructures or is substantially based on the Software or any
+   part of it, including renamed, rebranded, reorganized, or AI-rewritten
+   versions.
+   "Publish": to make available to anyone other than yourself by any means,
+   including public or shared repositories, forks, package registries, skill
+   or prompt marketplaces, websites, forums, social media, file sharing, and
+   sale or rental.
+   "Your Project": a website, application or system that you own or operate,
+   or that you build or maintain for a client.
+
+2. GRANT
+   Subject to this license, you receive a non-exclusive, non-transferable,
+   worldwide, royalty-free license to:
+   (a) download and use the Software, with AI tools or manually, on Your
+       Projects, personal or commercial, including paid work for clients;
+   (b) run the included helper scripts;
+   (c) modify the Software privately, for your own use only.
+
+3. RESTRICTIONS
+   You may NOT:
+   (a) Publish, redistribute, sublicense, sell, rent or lend the Software or
+       any Derivative, in whole or in part, modified or unmodified, under the
+       original name or any other name;
+   (b) remove or alter copyright notices, license notices or the origin
+       marker found in the Software;
+   (c) present the Software or any Derivative as your own work;
+   (d) include the Software or a Derivative in a product, template, course,
+       marketplace listing or service that is delivered to others as such;
+   (e) use the Software's text to create a substantially similar skill, prompt
+       pack or template for publication.
+
+4. YOUR OUTPUT
+   Code, configuration and data that you or an AI tool generate for Your
+   Project using the Software belong to you and are not restricted by this
+   license. Helper scripts or short portions of the Software that are kept
+   inside Your Project to make it work may stay there, provided Your Project is
+   not itself a distribution of the Software and the notices stay intact.
+
+5. HOSTING PLATFORMS
+   If the Software is hosted on GitHub, the GitHub Terms of Service allow you
+   to view and fork it on that platform. This license grants no further
+   rights: a fork must keep this license and all notices, and may be used only
+   to propose contributions back to the licensor or for your own use under
+   section 2.
+
+6. CONTRIBUTIONS
+   If you submit a contribution (for example a pull request), you grant the
+   licensor a perpetual, worldwide, irrevocable, royalty-free license to use,
+   modify, publish and relicense it as part of the Software, and you confirm
+   you have the right to do so.
+
+7. OWNERSHIP
+   The licensor keeps all rights not expressly granted. No trademark rights
+   are granted.
+
+8. TERMINATION
+   This license ends automatically if you breach it. You must then stop using
+   the Software, delete your copies, and remove anything you Published. The
+   licensor may enforce this, including by takedown notices to hosting
+   platforms. Sections 6 to 10 survive termination.
+
+9. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE SOFTWARE
+   IS GUIDANCE FOR AI TOOLS AND IS NOT LEGAL ADVICE. YOU ARE RESPONSIBLE FOR
+   TESTING CODE GENERATED WITH IT AND FOR COMPLYING WITH SMS, PRIVACY AND
+   CONSUMER LAWS THAT APPLY TO YOU.
+
+10. LIMITATION OF LIABILITY; LAW
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LICENSOR IS NOT LIABLE FOR ANY
+   DAMAGES ARISING FROM THE SOFTWARE OR ITS USE. GOVERNING LAW AND VENUE:
+   [LICENSOR: INSERT YOUR COUNTRY OR JURISDICTION].
+
+11. PERMISSIONS
+   For permission beyond this license, contact the licensor through
+   github.com/No22net.
