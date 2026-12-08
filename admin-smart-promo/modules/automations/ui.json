@@ -1,0 +1,69 @@
+{
+ "module": "automations",
+ "pages": [
+  {
+   "id": "automations",
+   "path": "/admin/promo/automations",
+   "title": {
+    "en": "Automations",
+    "fa": "اتوماسیون‌ها"
+   },
+   "permission": "promo.view",
+   "blocks": [
+    {
+     "type": "table",
+     "source": "GET /automations",
+     "rows": "rules",
+     "columns": [
+      {
+       "field": "name",
+       "label": {
+        "en": "Name",
+        "fa": "نام"
+       }
+      },
+      {
+       "field": "triggerType",
+       "label": {
+        "en": "Trigger",
+        "fa": "رویداد"
+       }
+      },
+      {
+       "field": "enabled",
+       "label": {
+        "en": "Enabled",
+        "fa": "فعال"
+       }
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "title": {
+      "en": "Add from a preset",
+      "fa": "افزودن از روی نمونه"
+     },
+     "submit": "POST /automations",
+     "fields": [
+      {
+       "name": "preset",
+       "type": "select",
+       "label": {
+        "en": "Preset",
+        "fa": "نمونه"
+       },
+       "options": [
+        "abandoned_cart",
+        "birthday",
+        "win_back",
+        "post_purchase"
+       ],
+       "required": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

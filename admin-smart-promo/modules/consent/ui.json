@@ -1,0 +1,83 @@
+{
+ "module": "consent",
+ "pages": [
+  {
+   "id": "consent",
+   "path": "/admin/promo/consent",
+   "title": {
+    "en": "Consent",
+    "fa": "رضایت مشتریان"
+   },
+   "permission": "promo.view",
+   "blocks": [
+    {
+     "type": "stats",
+     "source": "GET /consent/counts",
+     "items": [
+      {
+       "label": {
+        "en": "Opted in",
+        "fa": "عضو"
+       },
+       "field": "opted_in"
+      },
+      {
+       "label": {
+        "en": "Opted out",
+        "fa": "لغو شده"
+       },
+       "field": "opted_out"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "title": {
+      "en": "Record an opt-out",
+      "fa": "ثبت لغو عضویت"
+     },
+     "submit": "POST /consent/optout",
+     "fields": [
+      {
+       "name": "phone",
+       "type": "text",
+       "label": {
+        "en": "Phone",
+        "fa": "شماره"
+       },
+       "required": true
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "title": {
+      "en": "Import an opt-in (with proof)",
+      "fa": "ثبت رضایت (با مدرک)"
+     },
+     "submit": "POST /consent/optin",
+     "fields": [
+      {
+       "name": "phone",
+       "type": "text",
+       "label": {
+        "en": "Phone",
+        "fa": "شماره"
+       },
+       "required": true
+      },
+      {
+       "name": "source",
+       "type": "text",
+       "label": {
+        "en": "Where did the consent come from?",
+        "fa": "رضایت از کجا گرفته شده؟"
+       },
+       "required": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

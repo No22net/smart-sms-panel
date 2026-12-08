@@ -1,0 +1,24 @@
+{
+  "reasons": {
+    "invalid_format": "That code does not look right. Please check it.",
+    "not_found": "We could not find this code.",
+    "already_used": "This code has already been used.",
+    "expired": "This code has expired.",
+    "not_yours": "This code belongs to a different account.",
+    "not_started": "This code is not active yet.",
+    "outside_hours": "This code only works during its special hours.",
+    "on_hold": "This code is being used in another order. Try again in a few minutes.",
+    "min_order": "Your order is below the minimum for this code.",
+    "first_order_only": "This code is for first orders only.",
+    "not_stackable": "This code cannot be combined with another code.",
+    "nothing_to_discount": "There is nothing this code can discount on this order.",
+    "rate_limited": "Too many attempts. Please try again shortly."
+  },
+  "campaign": {
+    "test_send_required": "Send a test message to your own phone first.",
+    "confirmation_required": "Retype the recipient count to confirm.",
+    "quiet_hours": "Sending is not allowed during quiet hours.",
+    "daily_cap": "The daily send cap would be exceeded.",
+    "empty_audience": "No eligible recipients (check customer consent)."
+  }
+}

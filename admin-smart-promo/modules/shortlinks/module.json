@@ -1,0 +1,30 @@
+{
+  "$schema": "../module.schema.json",
+  "id": "shortlinks",
+  "version": "1.0.0",
+  "title": "Short links",
+  "description": "Per-campaign tracked short link (click counts in the report).",
+  "dependsOn": [
+    "campaigns"
+  ],
+  "tables": [
+    "promo_shortlinks"
+  ],
+  "tasks": [],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/s/:code",
+      "auth": "public"
+    }
+  ],
+  "menu": [],
+  "env": [],
+  "hooks": [],
+  "events": {
+    "emits": [],
+    "listens": []
+  },
+  "guide": "guide.md",
+  "ui": "ui.json"
+}

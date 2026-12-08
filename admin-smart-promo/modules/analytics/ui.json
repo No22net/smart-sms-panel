@@ -1,0 +1,85 @@
+{
+ "module": "analytics",
+ "pages": [
+  {
+   "id": "analytics",
+   "path": "/admin/promo/analytics",
+   "title": {
+    "en": "Visit hours",
+    "fa": "ساعات بازدید"
+   },
+   "permission": "promo.view",
+   "blocks": [
+    {
+     "type": "stats",
+     "source": "GET /analytics/profile",
+     "items": [
+      {
+       "label": {
+        "en": "Visits",
+        "fa": "بازدید"
+       },
+       "field": "visits"
+      },
+      {
+       "label": {
+        "en": "Days with data",
+        "fa": "روزهای دارای داده"
+       },
+       "field": "distinctDays"
+      },
+      {
+       "label": {
+        "en": "Confidence",
+        "fa": "اطمینان"
+       },
+       "field": "confidence"
+      }
+     ]
+    },
+    {
+     "type": "heatmap",
+     "source": "GET /analytics/profile",
+     "matrix": "matrix",
+     "hourly": "hourly",
+     "title": {
+      "en": "Weekday x hour (shop time)",
+      "fa": "روز هفته × ساعت (وقت فروشگاه)"
+     }
+    },
+    {
+     "type": "windows",
+     "source": "GET /analytics/profile",
+     "field": "peakWindows",
+     "title": {
+      "en": "Peak windows",
+      "fa": "ساعات شلوغ"
+     },
+     "action": {
+      "label": {
+       "en": "Use in campaign",
+       "fa": "استفاده در کمپین"
+      },
+      "href": "/admin/promo/campaigns/new?window={start}-{end}"
+     }
+    },
+    {
+     "type": "windows",
+     "source": "GET /analytics/profile",
+     "field": "quietWindows",
+     "title": {
+      "en": "Quiet windows",
+      "fa": "ساعات خلوت"
+     },
+     "action": {
+      "label": {
+       "en": "Use in campaign",
+       "fa": "استفاده در کمپین"
+      },
+      "href": "/admin/promo/campaigns/new?window={start}-{end}"
+     }
+    }
+   ]
+  }
+ ]
+}

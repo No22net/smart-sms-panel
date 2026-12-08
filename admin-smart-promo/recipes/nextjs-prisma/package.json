@@ -1,0 +1,19 @@
+{
+  "name": "admin-smart-promo-recipe-nextjs-prisma",
+  "private": true,
+  "description": "CI-only: type-checks this recipe against Next.js + React types. In your project you copy the files, not this package.json.",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --import tsx --test test/ui.test.tsx"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.6.0",
+    "tsx": "^4.19.0"
+  }
+}

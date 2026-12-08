@@ -1,0 +1,286 @@
+{
+ "alphabet": "23456789ABCDEFGHJKLMNPQRSTUVWXYZ",
+ "cases": [
+  {
+   "body": "42M285S3",
+   "check": "7",
+   "raw": "42M285S37",
+   "display": "42M2-85S3-7",
+   "displayPrefixed": "GOL-42M2-85S3-7"
+  },
+  {
+   "body": "D94JKAJR",
+   "check": "6",
+   "raw": "D94JKAJR6",
+   "display": "D94J-KAJR-6",
+   "displayPrefixed": "GOL-D94J-KAJR-6"
+  },
+  {
+   "body": "PGKQP2B5",
+   "check": "F",
+   "raw": "PGKQP2B5F",
+   "display": "PGKQ-P2B5-F",
+   "displayPrefixed": "GOL-PGKQ-P2B5-F"
+  },
+  {
+   "body": "EDRNPPV5",
+   "check": "X",
+   "raw": "EDRNPPV5X",
+   "display": "EDRN-PPV5-X",
+   "displayPrefixed": "GOL-EDRN-PPV5-X"
+  },
+  {
+   "body": "X5TV32UP",
+   "check": "9",
+   "raw": "X5TV32UP9",
+   "display": "X5TV-32UP-9",
+   "displayPrefixed": "GOL-X5TV-32UP-9"
+  },
+  {
+   "body": "ZC4PA4EA",
+   "check": "S",
+   "raw": "ZC4PA4EAS",
+   "display": "ZC4P-A4EA-S",
+   "displayPrefixed": "GOL-ZC4P-A4EA-S"
+  },
+  {
+   "body": "P7FJSD7T",
+   "check": "F",
+   "raw": "P7FJSD7TF",
+   "display": "P7FJ-SD7T-F",
+   "displayPrefixed": "GOL-P7FJ-SD7T-F"
+  },
+  {
+   "body": "6S8PL8Y4",
+   "check": "U",
+   "raw": "6S8PL8Y4U",
+   "display": "6S8P-L8Y4-U",
+   "displayPrefixed": "GOL-6S8P-L8Y4-U"
+  },
+  {
+   "body": "CVYXPEY8",
+   "check": "H",
+   "raw": "CVYXPEY8H",
+   "display": "CVYX-PEY8-H",
+   "displayPrefixed": "GOL-CVYX-PEY8-H"
+  },
+  {
+   "body": "ZM8M5EQB",
+   "check": "C",
+   "raw": "ZM8M5EQBC",
+   "display": "ZM8M-5EQB-C",
+   "displayPrefixed": "GOL-ZM8M-5EQB-C"
+  },
+  {
+   "body": "PVVFES7N",
+   "check": "N",
+   "raw": "PVVFES7NN",
+   "display": "PVVF-ES7N-N",
+   "displayPrefixed": "GOL-PVVF-ES7N-N"
+  },
+  {
+   "body": "6YGMFGL3",
+   "check": "F",
+   "raw": "6YGMFGL3F",
+   "display": "6YGM-FGL3-F",
+   "displayPrefixed": "GOL-6YGM-FGL3-F"
+  },
+  {
+   "body": "PUUTYJV4",
+   "check": "D",
+   "raw": "PUUTYJV4D",
+   "display": "PUUT-YJV4-D",
+   "displayPrefixed": "GOL-PUUT-YJV4-D"
+  },
+  {
+   "body": "US2L4C3M",
+   "check": "L",
+   "raw": "US2L4C3ML",
+   "display": "US2L-4C3M-L",
+   "displayPrefixed": "GOL-US2L-4C3M-L"
+  },
+  {
+   "body": "QSXA5JKG",
+   "check": "V",
+   "raw": "QSXA5JKGV",
+   "display": "QSXA-5JKG-V",
+   "displayPrefixed": "GOL-QSXA-5JKG-V"
+  },
+  {
+   "body": "3V6HKQM2",
+   "check": "P",
+   "raw": "3V6HKQM2P",
+   "display": "3V6H-KQM2-P",
+   "displayPrefixed": "GOL-3V6H-KQM2-P"
+  },
+  {
+   "body": "E6E7744S",
+   "check": "U",
+   "raw": "E6E7744SU",
+   "display": "E6E7-744S-U",
+   "displayPrefixed": "GOL-E6E7-744S-U"
+  },
+  {
+   "body": "4DHPPLE7",
+   "check": "Y",
+   "raw": "4DHPPLE7Y",
+   "display": "4DHP-PLE7-Y",
+   "displayPrefixed": "GOL-4DHP-PLE7-Y"
+  },
+  {
+   "body": "8VMFZ29Z",
+   "check": "K",
+   "raw": "8VMFZ29ZK",
+   "display": "8VMF-Z29Z-K",
+   "displayPrefixed": "GOL-8VMF-Z29Z-K"
+  },
+  {
+   "body": "YQE8JS8Z",
+   "check": "R",
+   "raw": "YQE8JS8ZR",
+   "display": "YQE8-JS8Z-R",
+   "displayPrefixed": "GOL-YQE8-JS8Z-R"
+  },
+  {
+   "body": "GWP2UE6P",
+   "check": "5",
+   "raw": "GWP2UE6P5",
+   "display": "GWP2-UE6P-5",
+   "displayPrefixed": "GOL-GWP2-UE6P-5"
+  },
+  {
+   "body": "7QZ3YAQB",
+   "check": "R",
+   "raw": "7QZ3YAQBR",
+   "display": "7QZ3-YAQB-R",
+   "displayPrefixed": "GOL-7QZ3-YAQB-R"
+  },
+  {
+   "body": "78LWF9PW",
+   "check": "V",
+   "raw": "78LWF9PWV",
+   "display": "78LW-F9PW-V",
+   "displayPrefixed": "GOL-78LW-F9PW-V"
+  },
+  {
+   "body": "X3RR4JR3",
+   "check": "Z",
+   "raw": "X3RR4JR3Z",
+   "display": "X3RR-4JR3-Z",
+   "displayPrefixed": "GOL-X3RR-4JR3-Z"
+  },
+  {
+   "body": "JW3YSVFQ",
+   "check": "J",
+   "raw": "JW3YSVFQJ",
+   "display": "JW3Y-SVFQ-J",
+   "displayPrefixed": "GOL-JW3Y-SVFQ-J"
+  },
+  {
+   "body": "5ZESZH42",
+   "check": "4",
+   "raw": "5ZESZH424",
+   "display": "5ZES-ZH42-4",
+   "displayPrefixed": "GOL-5ZES-ZH42-4"
+  },
+  {
+   "body": "8RBCEMSY",
+   "check": "8",
+   "raw": "8RBCEMSY8",
+   "display": "8RBC-EMSY-8",
+   "displayPrefixed": "GOL-8RBC-EMSY-8"
+  },
+  {
+   "body": "T4DL8ZD9",
+   "check": "P",
+   "raw": "T4DL8ZD9P",
+   "display": "T4DL-8ZD9-P",
+   "displayPrefixed": "GOL-T4DL-8ZD9-P"
+  },
+  {
+   "body": "JFT5ND67",
+   "check": "Z",
+   "raw": "JFT5ND67Z",
+   "display": "JFT5-ND67-Z",
+   "displayPrefixed": "GOL-JFT5-ND67-Z"
+  },
+  {
+   "body": "UNPZ9LSZ",
+   "check": "8",
+   "raw": "UNPZ9LSZ8",
+   "display": "UNPZ-9LSZ-8",
+   "displayPrefixed": "GOL-UNPZ-9LSZ-8"
+  },
+  {
+   "body": "22222222",
+   "check": "2",
+   "raw": "222222222",
+   "display": "2222-2222-2",
+   "displayPrefixed": "GOL-2222-2222-2"
+  },
+  {
+   "body": "ZZZZZZZZ",
+   "check": "A",
+   "raw": "ZZZZZZZZA",
+   "display": "ZZZZ-ZZZZ-A",
+   "displayPrefixed": "GOL-ZZZZ-ZZZZ-A"
+  },
+  {
+   "body": "23456789",
+   "check": "N",
+   "raw": "23456789N",
+   "display": "2345-6789-N",
+   "displayPrefixed": "GOL-2345-6789-N"
+  },
+  {
+   "body": "ABCDEFGH",
+   "check": "N",
+   "raw": "ABCDEFGHN",
+   "display": "ABCD-EFGH-N",
+   "displayPrefixed": "GOL-ABCD-EFGH-N"
+  },
+  {
+   "body": "9999AAAA",
+   "check": "8",
+   "raw": "9999AAAA8",
+   "display": "9999-AAAA-8",
+   "displayPrefixed": "GOL-9999-AAAA-8"
+  }
+ ],
+ "invalid": [
+  "",
+  "0OIL1234",
+  "222222223",
+  "294JKAJR6",
+  "2C4PA4EAS",
+  "42M285S27",
+  "6S8PL2Y4U",
+  "6YGMFGL2F",
+  "A",
+  "ABCD-EFGH",
+  "CVYXP2Y8H",
+  "ED2NPPV5X",
+  "P7FJS27TF",
+  "PG2QP2B5F",
+  "PVVFES2NN",
+  "X5TV32U29",
+  "ZM8M2EQBC"
+ ],
+ "normalise": [
+  {
+   "in": " gol-abcd-efgh-2 ",
+   "prefix": "GOL",
+   "out": "ABCDEFGH2"
+  },
+  {
+   "in": "abcd efgh 2",
+   "prefix": "",
+   "out": "ABCDEFGH2"
+  },
+  {
+   "in": "ABCD-EFGH-2",
+   "prefix": "GOL",
+   "out": "ABCDEFGH2"
+  }
+ ]
+}

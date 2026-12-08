@@ -1,0 +1,40 @@
+{
+  "$schema": "../module.schema.json",
+  "id": "coupons",
+  "version": "1.0.0",
+  "title": "Smart coupons",
+  "description": "One unique, one-time code per customer; owner-chosen time windows; hold/redeem/release; server-side validation.",
+  "dependsOn": [],
+  "tables": [
+    "promo_coupons",
+    "promo_coupon_attempts"
+  ],
+  "tasks": [
+    {
+      "id": "coupons.release",
+      "everyMinutes": 1
+    },
+    {
+      "id": "coupons.expire",
+      "everyMinutes": 60
+    }
+  ],
+  "routes": [],
+  "menu": [],
+  "env": [],
+  "hooks": [
+    "onCouponApply",
+    "onOrder"
+  ],
+  "events": {
+    "emits": [
+      "coupon.redeemed"
+    ],
+    "listens": [
+      "order.failed",
+      "order.cancelled"
+    ]
+  },
+  "guide": "guide.md",
+  "ui": "ui.json"
+}

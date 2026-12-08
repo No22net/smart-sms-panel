@@ -1,0 +1,42 @@
+{
+  "_doc": "Time-window vectors. `now` is a UTC instant. Windows are evaluated in `rules.tz`. End is exclusive; overnight windows belong to the weekday on which they start.",
+  "within": [
+    {"name": "tehran daily 18-22: 1 min before", "now": "2026-12-08T14:29:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "18:00", "end": "22:00"}]}, "expect": false},
+    {"name": "tehran daily 18-22: at start", "now": "2026-12-08T14:30:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "18:00", "end": "22:00"}]}, "expect": true},
+    {"name": "tehran daily 18-22: last minute", "now": "2026-12-08T18:29:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "18:00", "end": "22:00"}]}, "expect": true},
+    {"name": "tehran daily 18-22: end is exclusive", "now": "2026-12-08T18:30:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "18:00", "end": "22:00"}]}, "expect": false},
+    {"name": "overnight 22-02: at 22:00", "now": "2026-12-08T18:30:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "22:00", "end": "02:00"}]}, "expect": true},
+    {"name": "overnight 22-02: 01:59", "now": "2026-12-08T22:29:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "22:00", "end": "02:00"}]}, "expect": true},
+    {"name": "overnight 22-02: 02:00 excluded", "now": "2026-12-08T22:30:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "22:00", "end": "02:00"}]}, "expect": false},
+    {"name": "overnight Friday-only: Friday 22:00 inside", "now": "2026-12-11T18:30:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [5], "start": "22:00", "end": "02:00"}]}, "expect": true},
+    {"name": "overnight Friday-only: Saturday 01:00 inside (belongs to Friday)", "now": "2026-12-11T21:30:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [5], "start": "22:00", "end": "02:00"}]}, "expect": true},
+    {"name": "overnight Friday-only: Saturday 22:00 outside", "now": "2026-12-12T18:30:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [5], "start": "22:00", "end": "02:00"}]}, "expect": false},
+    {"name": "overnight Friday-only: Friday 01:00 outside (that is Thursday's window)", "now": "2026-12-10T21:30:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [5], "start": "22:00", "end": "02:00"}]}, "expect": false},
+    {"name": "end 24:00: 23:59 inside", "now": "2026-12-08T20:29:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "22:00", "end": "24:00"}]}, "expect": true},
+    {"name": "end 24:00: 00:00 outside", "now": "2026-12-08T20:30:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "22:00", "end": "24:00"}]}, "expect": false},
+    {"name": "new york DST before: 09:00 EST", "now": "2026-03-06T14:00:00Z", "rules": {"tz": "America/New_York", "windows": [{"days": [1,2,3,4,5], "start": "09:00", "end": "17:00"}]}, "expect": true},
+    {"name": "new york DST before: 08:59 EST", "now": "2026-03-06T13:59:00Z", "rules": {"tz": "America/New_York", "windows": [{"days": [1,2,3,4,5], "start": "09:00", "end": "17:00"}]}, "expect": false},
+    {"name": "new york DST after: 09:00 EDT (fixed offset would be wrong)", "now": "2026-03-09T13:00:00Z", "rules": {"tz": "America/New_York", "windows": [{"days": [1,2,3,4,5], "start": "09:00", "end": "17:00"}]}, "expect": true},
+    {"name": "new york DST after: 08:59 EDT", "now": "2026-03-09T12:59:00Z", "rules": {"tz": "America/New_York", "windows": [{"days": [1,2,3,4,5], "start": "09:00", "end": "17:00"}]}, "expect": false},
+    {"name": "empty windows = any time", "now": "2026-12-08T03:00:00Z", "rules": {"tz": "Asia/Tehran", "windows": []}, "expect": true}
+  ],
+  "nextOpening": [
+    {"name": "before today's window", "now": "2026-12-08T14:00:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "18:00", "end": "22:00"}]}, "expect": "2026-12-08T14:30:00.000Z"},
+    {"name": "after today's window -> tomorrow", "now": "2026-12-08T18:30:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "18:00", "end": "22:00"}]}, "expect": "2026-12-09T14:30:00.000Z"},
+    {"name": "friday only from tuesday", "now": "2026-12-08T14:00:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [5], "start": "18:00", "end": "22:00"}]}, "expect": "2026-12-11T14:30:00.000Z"},
+    {"name": "two windows picks the earliest", "now": "2026-12-08T08:00:00Z", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1,2,3,4,5,6,7], "start": "20:00", "end": "23:00"}, {"days": [1,2,3,4,5,6,7], "start": "12:00", "end": "13:00"}]}, "expect": "2026-12-08T08:30:00.000Z"},
+    {"name": "empty windows -> null", "now": "2026-12-08T08:00:00Z", "rules": {"tz": "Asia/Tehran", "windows": []}, "expect": null},
+    {"name": "new york across DST change", "now": "2026-03-07T20:00:00Z", "rules": {"tz": "America/New_York", "windows": [{"days": [1,2,3,4,5], "start": "09:00", "end": "17:00"}]}, "expect": "2026-03-09T13:00:00.000Z"}
+  ],
+  "quiet": [
+    {"name": "21:30 Tehran is quiet -> next send 09:00 next day", "now": "2026-12-08T18:00:00Z", "quiet": {"tz": "Asia/Tehran", "start": "21:00", "end": "09:00"}, "expectSendAt": "2026-12-09T05:30:00.000Z"},
+    {"name": "10:00 Tehran is allowed -> now", "now": "2026-12-08T06:30:00Z", "quiet": {"tz": "Asia/Tehran", "start": "21:00", "end": "09:00"}, "expectSendAt": "2026-12-08T06:30:00.000Z"},
+    {"name": "03:00 Tehran is quiet -> 09:00 same day", "now": "2026-12-08T23:30:00Z", "quiet": {"tz": "Asia/Tehran", "start": "21:00", "end": "09:00"}, "expectSendAt": "2026-12-09T05:30:00.000Z"}
+  ],
+  "invalid": [
+    {"name": "start equals end", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1], "start": "10:00", "end": "10:00"}]}},
+    {"name": "bad timezone", "rules": {"tz": "Mars/Olympus", "windows": []}},
+    {"name": "bad day", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [0], "start": "10:00", "end": "11:00"}]}},
+    {"name": "bad time", "rules": {"tz": "Asia/Tehran", "windows": [{"days": [1], "start": "25:00", "end": "26:00"}]}}
+  ]
+}

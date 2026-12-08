@@ -1,0 +1,312 @@
+{
+ "cases": [
+  {
+   "name": "free shipping",
+   "offer": {
+    "kind": "shipping_free"
+   },
+   "cart": {
+    "subtotal": 1000000,
+    "shipping": 100000
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 100000,
+    "items": 0,
+    "total": 100000
+   }
+  },
+  {
+   "name": "shipping 50% capped at 30000",
+   "offer": {
+    "kind": "shipping_percent",
+    "value": 50,
+    "maxDiscount": 30000
+   },
+   "cart": {
+    "subtotal": 1000000,
+    "shipping": 100000
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 30000,
+    "items": 0,
+    "total": 30000
+   }
+  },
+  {
+   "name": "shipping 50% cap above result",
+   "offer": {
+    "kind": "shipping_percent",
+    "value": 50,
+    "maxDiscount": 80000
+   },
+   "cart": {
+    "subtotal": 1000000,
+    "shipping": 100000
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 50000,
+    "items": 0,
+    "total": 50000
+   }
+  },
+  {
+   "name": "shipping fixed above shipping",
+   "offer": {
+    "kind": "shipping_fixed",
+    "value": 150000
+   },
+   "cart": {
+    "subtotal": 1000000,
+    "shipping": 100000
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 100000,
+    "items": 0,
+    "total": 100000
+   }
+  },
+  {
+   "name": "items 15% cap 200000",
+   "offer": {
+    "kind": "order_percent",
+    "value": 15,
+    "maxDiscount": 200000
+   },
+   "cart": {
+    "subtotal": 1000000,
+    "shipping": 100000
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 0,
+    "items": 150000,
+    "total": 150000
+   }
+  },
+  {
+   "name": "items 15% cap 100000",
+   "offer": {
+    "kind": "order_percent",
+    "value": 15,
+    "maxDiscount": 100000
+   },
+   "cart": {
+    "subtotal": 1000000,
+    "shipping": 100000
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 0,
+    "items": 100000,
+    "total": 100000
+   }
+  },
+  {
+   "name": "items fixed 50000",
+   "offer": {
+    "kind": "order_fixed",
+    "value": 50000
+   },
+   "cart": {
+    "subtotal": 1000000,
+    "shipping": 100000
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 0,
+    "items": 50000,
+    "total": 50000
+   }
+  },
+  {
+   "name": "items fixed larger than subtotal",
+   "offer": {
+    "kind": "order_fixed",
+    "value": 2000000
+   },
+   "cart": {
+    "subtotal": 1000000,
+    "shipping": 100000
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 0,
+    "items": 1000000,
+    "total": 1000000
+   }
+  },
+  {
+   "name": "rounds down",
+   "offer": {
+    "kind": "order_percent",
+    "value": 15,
+    "maxDiscount": 999999
+   },
+   "cart": {
+    "subtotal": 999,
+    "shipping": 0
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 0,
+    "items": 149,
+    "total": 149
+   }
+  },
+  {
+   "name": "min order not met",
+   "offer": {
+    "kind": "order_fixed",
+    "value": 50000,
+    "minOrder": 1500000
+   },
+   "cart": {
+    "subtotal": 1000000,
+    "shipping": 100000
+   },
+   "expect": {
+    "ok": false,
+    "reason": "min_order"
+   }
+  },
+  {
+   "name": "min order exactly met",
+   "offer": {
+    "kind": "order_fixed",
+    "value": 50000,
+    "minOrder": 1000000
+   },
+   "cart": {
+    "subtotal": 1000000,
+    "shipping": 100000
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 0,
+    "items": 50000,
+    "total": 50000
+   }
+  },
+  {
+   "name": "first order only but not first",
+   "offer": {
+    "kind": "shipping_free",
+    "firstOrderOnly": true
+   },
+   "cart": {
+    "subtotal": 1000,
+    "shipping": 100,
+    "isFirstOrder": false
+   },
+   "expect": {
+    "ok": false,
+    "reason": "first_order_only"
+   }
+  },
+  {
+   "name": "first order only and first",
+   "offer": {
+    "kind": "shipping_free",
+    "firstOrderOnly": true
+   },
+   "cart": {
+    "subtotal": 1000,
+    "shipping": 100,
+    "isFirstOrder": true
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 100,
+    "items": 0,
+    "total": 100
+   }
+  },
+  {
+   "name": "other coupon present, not stackable",
+   "offer": {
+    "kind": "shipping_free"
+   },
+   "cart": {
+    "subtotal": 1000,
+    "shipping": 100,
+    "hasOtherCoupon": true
+   },
+   "expect": {
+    "ok": false,
+    "reason": "not_stackable"
+   }
+  },
+  {
+   "name": "other coupon present, stackable",
+   "offer": {
+    "kind": "shipping_free",
+    "stackable": true
+   },
+   "cart": {
+    "subtotal": 1000,
+    "shipping": 100,
+    "hasOtherCoupon": true
+   },
+   "expect": {
+    "ok": true,
+    "shipping": 100,
+    "items": 0,
+    "total": 100
+   }
+  },
+  {
+   "name": "free shipping on free-shipping cart",
+   "offer": {
+    "kind": "shipping_free"
+   },
+   "cart": {
+    "subtotal": 1000,
+    "shipping": 0
+   },
+   "expect": {
+    "ok": false,
+    "reason": "nothing_to_discount"
+   }
+  }
+ ],
+ "invalid": [
+  {
+   "name": "percent without cap",
+   "offer": {
+    "kind": "order_percent",
+    "value": 10
+   }
+  },
+  {
+   "name": "percent over 100",
+   "offer": {
+    "kind": "order_percent",
+    "value": 101,
+    "maxDiscount": 5
+   }
+  },
+  {
+   "name": "fixed without value",
+   "offer": {
+    "kind": "order_fixed"
+   }
+  },
+  {
+   "name": "float value",
+   "offer": {
+    "kind": "order_fixed",
+    "value": 10.5
+   }
+  },
+  {
+   "name": "unknown kind",
+   "offer": {
+    "kind": "bogus"
+   }
+  }
+ ]
+}

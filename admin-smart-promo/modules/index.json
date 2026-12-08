@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "modules": [
+    {
+      "id": "analytics",
+      "dependsOn": []
+    },
+    {
+      "id": "consent",
+      "dependsOn": []
+    },
+    {
+      "id": "coupons",
+      "dependsOn": []
+    },
+    {
+      "id": "sms",
+      "dependsOn": [
+        "consent"
+      ]
+    },
+    {
+      "id": "campaigns",
+      "dependsOn": [
+        "analytics",
+        "coupons",
+        "sms"
+      ]
+    },
+    {
+      "id": "automations",
+      "dependsOn": [
+        "campaigns"
+      ]
+    },
+    {
+      "id": "experiments",
+      "dependsOn": [
+        "campaigns"
+      ]
+    },
+    {
+      "id": "simulator",
+      "dependsOn": [
+        "analytics",
+        "campaigns"
+      ]
+    },
+    {
+      "id": "guard",
+      "dependsOn": [
+        "coupons"
+      ]
+    },
+    {
+      "id": "shortlinks",
+      "dependsOn": [
+        "campaigns"
+      ]
+    }
+  ]
+}

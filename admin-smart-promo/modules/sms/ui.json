@@ -1,0 +1,115 @@
+{
+ "module": "sms",
+ "pages": [
+  {
+   "id": "settings",
+   "path": "/admin/promo/settings",
+   "title": {
+    "en": "SMS settings",
+    "fa": "تنظیمات پیامک"
+   },
+   "permission": "promo.marketing",
+   "blocks": [
+    {
+     "type": "form",
+     "title": {
+      "en": "Settings",
+      "fa": "تنظیمات"
+     },
+     "load": "GET /settings",
+     "submit": "PUT /settings",
+     "fields": [
+      {
+       "name": "shopName",
+       "type": "text",
+       "label": {
+        "en": "Shop name",
+        "fa": "نام فروشگاه"
+       }
+      },
+      {
+       "name": "shopUrl",
+       "type": "text",
+       "label": {
+        "en": "Shop URL",
+        "fa": "آدرس سایت"
+       }
+      },
+      {
+       "name": "currency",
+       "type": "text",
+       "label": {
+        "en": "Currency label (Toman / Rial)",
+        "fa": "واحد پول (تومان / ریال)"
+       }
+      },
+      {
+       "name": "optOutText",
+       "type": "text",
+       "label": {
+        "en": "Opt-out text in every message",
+        "fa": "متن لغو عضویت"
+       }
+      },
+      {
+       "name": "quietStart",
+       "type": "text",
+       "label": {
+        "en": "Quiet hours start (HH:MM)",
+        "fa": "شروع ساعات سکوت"
+       }
+      },
+      {
+       "name": "quietEnd",
+       "type": "text",
+       "label": {
+        "en": "Quiet hours end (HH:MM)",
+        "fa": "پایان ساعات سکوت"
+       }
+      },
+      {
+       "name": "sender",
+       "type": "text",
+       "label": {
+        "en": "Sender line",
+        "fa": "شماره/خط ارسال"
+       }
+      },
+      {
+       "name": "costPerSegment",
+       "type": "number",
+       "label": {
+        "en": "Cost per SMS segment",
+        "fa": "هزینه هر بخش پیامک"
+       }
+      },
+      {
+       "name": "confirmThreshold",
+       "type": "number",
+       "label": {
+        "en": "Ask to retype recipient count above",
+        "fa": "تأیید تعداد مخاطب بالاتر از"
+       }
+      },
+      {
+       "name": "dailyCap",
+       "type": "number",
+       "label": {
+        "en": "Daily send cap",
+        "fa": "سقف ارسال روزانه"
+       }
+      },
+      {
+       "name": "holdMinutes",
+       "type": "number",
+       "label": {
+        "en": "Checkout hold (minutes)",
+        "fa": "مهلت نگه‌داشتن کد در پرداخت (دقیقه)"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

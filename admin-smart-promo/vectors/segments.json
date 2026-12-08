@@ -1,0 +1,184 @@
+{
+ "cases": [
+  {
+   "text": "",
+   "encoding": "GSM-7",
+   "units": 0,
+   "segments": 0,
+   "singleLimit": 160,
+   "multipartLimit": 153,
+   "unitsLeft": 0
+  },
+  {
+   "text": "Hello",
+   "encoding": "GSM-7",
+   "units": 5,
+   "segments": 1,
+   "singleLimit": 160,
+   "multipartLimit": 153,
+   "unitsLeft": 155
+  },
+  {
+   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "encoding": "GSM-7",
+   "units": 160,
+   "segments": 1,
+   "singleLimit": 160,
+   "multipartLimit": 153,
+   "unitsLeft": 0
+  },
+  {
+   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "encoding": "GSM-7",
+   "units": 161,
+   "segments": 2,
+   "singleLimit": 160,
+   "multipartLimit": 153,
+   "unitsLeft": 145
+  },
+  {
+   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "encoding": "GSM-7",
+   "units": 306,
+   "segments": 2,
+   "singleLimit": 160,
+   "multipartLimit": 153,
+   "unitsLeft": 0
+  },
+  {
+   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "encoding": "GSM-7",
+   "units": 307,
+   "segments": 3,
+   "singleLimit": 160,
+   "multipartLimit": 153,
+   "unitsLeft": 152
+  },
+  {
+   "text": "{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}",
+   "encoding": "GSM-7",
+   "units": 160,
+   "segments": 1,
+   "singleLimit": 160,
+   "multipartLimit": 153,
+   "unitsLeft": 0
+  },
+  {
+   "text": "{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}",
+   "encoding": "GSM-7",
+   "units": 164,
+   "segments": 2,
+   "singleLimit": 160,
+   "multipartLimit": 153,
+   "unitsLeft": 142
+  },
+  {
+   "text": "€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€",
+   "encoding": "GSM-7",
+   "units": 160,
+   "segments": 1,
+   "singleLimit": 160,
+   "multipartLimit": 153,
+   "unitsLeft": 0
+  },
+  {
+   "text": "€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€",
+   "encoding": "GSM-7",
+   "units": 162,
+   "segments": 2,
+   "singleLimit": 160,
+   "multipartLimit": 153,
+   "unitsLeft": 144
+  },
+  {
+   "text": "سسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسس",
+   "encoding": "UCS-2",
+   "units": 70,
+   "segments": 1,
+   "singleLimit": 70,
+   "multipartLimit": 67,
+   "unitsLeft": 0
+  },
+  {
+   "text": "سسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسس",
+   "encoding": "UCS-2",
+   "units": 71,
+   "segments": 2,
+   "singleLimit": 70,
+   "multipartLimit": 67,
+   "unitsLeft": 63
+  },
+  {
+   "text": "سسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسس",
+   "encoding": "UCS-2",
+   "units": 134,
+   "segments": 2,
+   "singleLimit": 70,
+   "multipartLimit": 67,
+   "unitsLeft": 0
+  },
+  {
+   "text": "سسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسس",
+   "encoding": "UCS-2",
+   "units": 135,
+   "segments": 3,
+   "singleLimit": 70,
+   "multipartLimit": 67,
+   "unitsLeft": 66
+  },
+  {
+   "text": "سسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسس",
+   "encoding": "UCS-2",
+   "units": 140,
+   "segments": 3,
+   "singleLimit": 70,
+   "multipartLimit": 67,
+   "unitsLeft": 61
+  },
+  {
+   "text": "سلام متین عزیز، کد تخفیف شما ABCD-2345-X فقط امشب 18 تا 22 معتبر است. لغو 11",
+   "encoding": "UCS-2",
+   "units": 76,
+   "segments": 2,
+   "singleLimit": 70,
+   "multipartLimit": 67,
+   "unitsLeft": 58
+  },
+  {
+   "text": "Hi 😀",
+   "encoding": "UCS-2",
+   "units": 5,
+   "segments": 1,
+   "singleLimit": 70,
+   "multipartLimit": 67,
+   "unitsLeft": 65
+  },
+  {
+   "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "encoding": "UCS-2",
+   "units": 70,
+   "segments": 1,
+   "singleLimit": 70,
+   "multipartLimit": 67,
+   "unitsLeft": 0
+  },
+  {
+   "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "encoding": "UCS-2",
+   "units": 72,
+   "segments": 2,
+   "singleLimit": 70,
+   "multipartLimit": 67,
+   "unitsLeft": 62
+  },
+  {
+   "text": "mixed سلام text",
+   "encoding": "UCS-2",
+   "units": 15,
+   "segments": 1,
+   "singleLimit": 70,
+   "multipartLimit": 67,
+   "unitsLeft": 55
+  }
+ ]
+}

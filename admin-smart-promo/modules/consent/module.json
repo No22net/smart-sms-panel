@@ -1,0 +1,46 @@
+{
+  "$schema": "../module.schema.json",
+  "id": "consent",
+  "version": "1.0.0",
+  "title": "Consent & opt-out",
+  "description": "Per-phone marketing consent with sticky opt-out. Campaigns only reach opted-in numbers.",
+  "dependsOn": [],
+  "tables": [
+    "promo_consent"
+  ],
+  "tasks": [],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/consent/counts",
+      "auth": "admin",
+      "permission": "promo.view"
+    },
+    {
+      "method": "POST",
+      "path": "/consent/optin",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    },
+    {
+      "method": "POST",
+      "path": "/consent/optout",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    }
+  ],
+  "menu": [
+    {
+      "label": "Marketing / Consent",
+      "path": "/admin/promo/consent"
+    }
+  ],
+  "env": [],
+  "hooks": [],
+  "events": {
+    "emits": [],
+    "listens": []
+  },
+  "guide": "guide.md",
+  "ui": "ui.json"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "admin-smart-promo module manifest",
+  "type": "object",
+  "required": ["id", "version", "title", "description", "dependsOn", "tables", "tasks", "routes", "menu", "env", "hooks", "events", "guide", "ui"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "dependsOn": { "type": "array", "items": { "type": "string" } },
+    "tables": { "type": "array", "items": { "type": "string", "pattern": "^promo_[a-z_]+$" } },
+    "tasks": { "type": "array", "items": { "type": "object", "required": ["id", "everyMinutes"], "properties": { "id": { "type": "string" }, "everyMinutes": { "type": "integer", "minimum": 1 } } } },
+    "routes": { "type": "array", "items": { "type": "object", "required": ["method", "path", "auth"], "properties": { "method": { "enum": ["GET", "POST", "PUT"] }, "path": { "type": "string" }, "auth": { "enum": ["public", "admin", "cron"] }, "permission": { "enum": ["promo.view", "promo.marketing"] } } } },
+    "menu": { "type": "array", "items": { "type": "object", "required": ["label", "path"], "properties": { "label": { "type": "string" }, "path": { "type": "string" } } } },
+    "env": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" } },
+    "hooks": { "type": "array", "items": { "enum": ["onVisit", "onCartChanged", "onCouponApply", "onOrder"] } },
+    "events": { "type": "object", "required": ["emits", "listens"], "properties": { "emits": { "type": "array", "items": { "type": "string" } }, "listens": { "type": "array", "items": { "type": "string" } } } },
+    "guide": { "type": "string" },
+    "ui": { "type": "string" }
+  }
+}

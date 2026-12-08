@@ -1,0 +1,59 @@
+{
+  "$schema": "../module.schema.json",
+  "id": "automations",
+  "version": "1.0.0",
+  "title": "Automations",
+  "description": "Rule-driven messages: abandoned cart, birthday, win-back, thank-you after purchase. Rules are data.",
+  "dependsOn": [
+    "campaigns"
+  ],
+  "tables": [
+    "promo_automations",
+    "promo_scheduled"
+  ],
+  "tasks": [
+    {
+      "id": "automations.tick",
+      "everyMinutes": 5
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/automations",
+      "auth": "admin",
+      "permission": "promo.view"
+    },
+    {
+      "method": "POST",
+      "path": "/automations",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    },
+    {
+      "method": "POST",
+      "path": "/automations/:id/toggle",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    }
+  ],
+  "menu": [
+    {
+      "label": "Marketing / Automations",
+      "path": "/admin/promo/automations"
+    }
+  ],
+  "env": [],
+  "hooks": [
+    "onCartChanged"
+  ],
+  "events": {
+    "emits": [],
+    "listens": [
+      "cart.changed",
+      "order.paid"
+    ]
+  },
+  "guide": "guide.md",
+  "ui": "ui.json"
+}

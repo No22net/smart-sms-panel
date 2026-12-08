@@ -1,0 +1,22 @@
+{
+  "name": "admin-smart-promo-core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure, dependency-free core of the admin-smart-promo skill. Copy src/ into your project as promo/core.",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --import tsx --test test/*.test.ts",
+    "gen": "tsx scripts/gen.ts",
+    "gen:check": "tsx scripts/gen.ts --check",
+    "test:pg": "node --import tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

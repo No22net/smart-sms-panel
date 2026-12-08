@@ -49,6 +49,12 @@ translation (LICENSE.fa.md), the English text prevails.
    license. Helper scripts or short portions of the Software that are kept
    inside Your Project to make it work may stay there, provided Your Project is
    not itself a distribution of the Software and the notices stay intact.
+   The runtime files in core/, adapters/, recipes/ and the modules' ui.json
+   files are designed to be copied into Your Project. You may keep, modify and
+   deploy them inside Your Project, including an application you deliver to a
+   client, provided the notices and the origin marker stay intact and Your
+   Project is not itself a distribution of the Software within the meaning of
+   section 3(d).
 
 5. HOSTING PLATFORMS
    If the Software is hosted on GitHub, the GitHub Terms of Service allow you

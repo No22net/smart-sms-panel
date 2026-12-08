@@ -1,0 +1,98 @@
+{
+ "module": "simulator",
+ "pages": [
+  {
+   "id": "simulator",
+   "path": "/admin/promo/simulator",
+   "title": {
+    "en": "Simulator",
+    "fa": "شبیه‌ساز"
+   },
+   "permission": "promo.marketing",
+   "blocks": [
+    {
+     "type": "form",
+     "title": {
+      "en": "Estimate a campaign",
+      "fa": "برآورد کمپین"
+     },
+     "submit": "POST /simulate",
+     "resultAsStats": true,
+     "fields": [
+      {
+       "name": "audience",
+       "type": "number",
+       "label": {
+        "en": "Recipients",
+        "fa": "تعداد مخاطب"
+       },
+       "required": true
+      },
+      {
+       "name": "segments",
+       "type": "number",
+       "label": {
+        "en": "SMS segments per message",
+        "fa": "بخش‌های هر پیامک"
+       },
+       "required": true
+      },
+      {
+       "name": "costPerSegment",
+       "type": "number",
+       "label": {
+        "en": "Cost per segment",
+        "fa": "هزینه هر بخش"
+       },
+       "required": true
+      },
+      {
+       "name": "avgDiscount",
+       "type": "number",
+       "label": {
+        "en": "Average discount per used code",
+        "fa": "میانگین تخفیف هر کد"
+       },
+       "required": true
+      },
+      {
+       "name": "avgOrderValue",
+       "type": "number",
+       "label": {
+        "en": "Average order value",
+        "fa": "میانگین سفارش"
+       },
+       "required": true
+      },
+      {
+       "name": "redeemRate",
+       "type": "number",
+       "label": {
+        "en": "Expected use rate (0-1)",
+        "fa": "نرخ استفاده مورد انتظار (۰ تا ۱)"
+       },
+       "required": true
+      },
+      {
+       "name": "incrementalShare",
+       "type": "number",
+       "label": {
+        "en": "Share that would not have bought anyway (0-1)",
+        "fa": "سهم خریدهای اضافی (۰ تا ۱)"
+       },
+       "required": true
+      },
+      {
+       "name": "margin",
+       "type": "number",
+       "label": {
+        "en": "Margin (0-1)",
+        "fa": "حاشیه سود (۰ تا ۱)"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "../module.schema.json",
+  "id": "campaigns",
+  "version": "1.0.0",
+  "title": "Campaign builder",
+  "description": "Audience -> offer -> usable window -> message -> test send -> confirm -> send -> report.",
+  "dependsOn": [
+    "analytics",
+    "coupons",
+    "sms"
+  ],
+  "tables": [
+    "promo_campaigns"
+  ],
+  "tasks": [],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/campaigns/preview",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    },
+    {
+      "method": "GET",
+      "path": "/campaigns",
+      "auth": "admin",
+      "permission": "promo.view"
+    },
+    {
+      "method": "POST",
+      "path": "/campaigns",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    },
+    {
+      "method": "GET",
+      "path": "/campaigns/:id",
+      "auth": "admin",
+      "permission": "promo.view"
+    },
+    {
+      "method": "POST",
+      "path": "/campaigns/:id/test",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    },
+    {
+      "method": "POST",
+      "path": "/campaigns/:id/confirm",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    },
+    {
+      "method": "POST",
+      "path": "/campaigns/:id/pause",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    },
+    {
+      "method": "POST",
+      "path": "/campaigns/:id/resume",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    },
+    {
+      "method": "POST",
+      "path": "/campaigns/:id/cancel",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    },
+    {
+      "method": "GET",
+      "path": "/campaigns/:id/report",
+      "auth": "admin",
+      "permission": "promo.view"
+    }
+  ],
+  "menu": [
+    {
+      "label": "Marketing / SMS campaigns",
+      "path": "/admin/promo/campaigns"
+    }
+  ],
+  "env": [],
+  "hooks": [],
+  "events": {
+    "emits": [],
+    "listens": []
+  },
+  "guide": "guide.md",
+  "ui": "ui.json"
+}

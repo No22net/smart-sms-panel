@@ -1,0 +1,797 @@
+{
+ "scenarios": [
+  {
+   "name": "valid inside window",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "issued",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": true,
+    "total": 60000
+   }
+  },
+  {
+   "name": "unknown code",
+   "coupon": null,
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "not_found"
+   }
+  },
+  {
+   "name": "reserved (never sent) looks unknown",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "reserved",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "not_found"
+   }
+  },
+  {
+   "name": "already redeemed",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "redeemed",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "already_used"
+   }
+  },
+  {
+   "name": "void",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "void",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "expired"
+   }
+  },
+  {
+   "name": "expired status",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "expired",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "expired"
+   }
+  },
+  {
+   "name": "logged out never learns the code exists",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "issued",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": null,
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "not_found"
+   }
+  },
+  {
+   "name": "other customer",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "issued",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u2",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "not_yours"
+   }
+  },
+  {
+   "name": "not started",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "issued",
+    "validFrom": "2026-12-09T00:00:00Z",
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "not_started"
+   }
+  },
+  {
+   "name": "past valid_until",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "issued",
+    "validFrom": null,
+    "validUntil": "2026-12-08T10:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "expired"
+   }
+  },
+  {
+   "name": "outside hours reports next opening",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "issued",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T18:30:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "outside_hours",
+    "nextOpening": "2026-12-09T14:30:00.000Z"
+   }
+  },
+  {
+   "name": "one minute before window",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "issued",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T14:29:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "outside_hours",
+    "nextOpening": "2026-12-08T14:30:00.000Z"
+   }
+  },
+  {
+   "name": "held by another order",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "held",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": "2026-12-08T15:10:00Z",
+    "heldOrderId": "o9",
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "on_hold"
+   }
+  },
+  {
+   "name": "held by same order is idempotent",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "held",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": "2026-12-08T15:10:00Z",
+    "heldOrderId": "o1",
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": true,
+    "total": 60000
+   }
+  },
+  {
+   "name": "lapsed hold of another order can be taken",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "held",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": "2026-12-08T14:50:00Z",
+    "heldOrderId": "o9",
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": [
+       {
+        "days": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ],
+        "start": "18:00",
+        "end": "22:00"
+       }
+      ]
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": true,
+    "total": 60000
+   }
+  },
+  {
+   "name": "min order",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "issued",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "order_fixed",
+      "value": 10000,
+      "minOrder": 900000
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": []
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T15:00:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "min_order"
+   }
+  },
+  {
+   "name": "no window = any time",
+   "coupon": {
+    "id": "c1",
+    "code": "ABCDEFGH2",
+    "customerId": "u1",
+    "campaignId": "camp",
+    "status": "issued",
+    "validFrom": null,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "heldUntil": null,
+    "heldOrderId": null,
+    "rules": {
+     "offer": {
+      "kind": "shipping_free"
+     },
+     "schedule": {
+      "tz": "Asia/Tehran",
+      "windows": []
+     }
+    }
+   },
+   "input": {
+    "now": "2026-12-08T18:30:00Z",
+    "customerId": "u1",
+    "orderId": "o1",
+    "cart": {
+     "subtotal": 500000,
+     "shipping": 60000
+    }
+   },
+   "expect": {
+    "ok": true,
+    "total": 60000
+   }
+  }
+ ]
+}

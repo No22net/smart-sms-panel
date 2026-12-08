@@ -1,0 +1,29 @@
+{
+  "$schema": "../module.schema.json",
+  "id": "guard",
+  "version": "1.0.0",
+  "title": "Abuse protection",
+  "description": "Store-backed rate limits on coupon apply (per session and per account).",
+  "dependsOn": [
+    "coupons"
+  ],
+  "tables": [
+    "promo_rate"
+  ],
+  "tasks": [
+    {
+      "id": "guard.purge",
+      "everyMinutes": 60
+    }
+  ],
+  "routes": [],
+  "menu": [],
+  "env": [],
+  "hooks": [],
+  "events": {
+    "emits": [],
+    "listens": []
+  },
+  "guide": "guide.md",
+  "ui": "ui.json"
+}

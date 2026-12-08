@@ -1,0 +1,53 @@
+{
+  "$schema": "../module.schema.json",
+  "id": "analytics",
+  "version": "1.0.0",
+  "title": "Visit-hour analytics",
+  "description": "First-party, cookie-less visit tracking, 15-minute buckets, 7x24 heatmap, peak and quiet windows.",
+  "dependsOn": [],
+  "tables": [
+    "promo_visit_events",
+    "promo_visit_buckets"
+  ],
+  "tasks": [
+    {
+      "id": "analytics.rollup",
+      "everyMinutes": 5
+    },
+    {
+      "id": "analytics.purge",
+      "everyMinutes": 1440
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/v",
+      "auth": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/analytics/profile",
+      "auth": "admin",
+      "permission": "promo.view"
+    }
+  ],
+  "menu": [
+    {
+      "label": "Analytics / Visit hours",
+      "path": "/admin/promo/analytics"
+    }
+  ],
+  "env": [
+    "PROMO_VISIT_SECRET"
+  ],
+  "hooks": [
+    "onVisit"
+  ],
+  "events": {
+    "emits": [],
+    "listens": []
+  },
+  "guide": "guide.md",
+  "ui": "ui.json"
+}

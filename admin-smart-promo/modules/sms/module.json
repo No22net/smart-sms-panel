@@ -1,0 +1,82 @@
+{
+  "$schema": "../module.schema.json",
+  "id": "sms",
+  "version": "1.0.0",
+  "title": "SMS sending",
+  "description": "Provider adapters (log, Kavenegar, Melipayamak, Ghasedak, SMS.ir, Twilio), idempotent sender, delivery webhook, settings.",
+  "dependsOn": [
+    "consent"
+  ],
+  "tables": [
+    "promo_messages"
+  ],
+  "tasks": [
+    {
+      "id": "sms.sender",
+      "everyMinutes": 1
+    },
+    {
+      "id": "sms.recover",
+      "everyMinutes": 5
+    },
+    {
+      "id": "sms.reconcile",
+      "everyMinutes": 5
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/sms/webhook",
+      "auth": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/settings",
+      "auth": "admin",
+      "permission": "promo.view"
+    },
+    {
+      "method": "PUT",
+      "path": "/settings",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    },
+    {
+      "method": "GET",
+      "path": "/campaigns/:id/messages",
+      "auth": "admin",
+      "permission": "promo.view"
+    }
+  ],
+  "menu": [
+    {
+      "label": "Marketing / SMS settings",
+      "path": "/admin/promo/settings"
+    }
+  ],
+  "env": [
+    "SMS_PROVIDER",
+    "SMS_API_KEY",
+    "SMS_USERNAME",
+    "SMS_PASSWORD",
+    "SMS_SENDER",
+    "SMS_ACCOUNT_SID",
+    "SMS_AUTH_TOKEN",
+    "SMS_MESSAGING_SERVICE_SID",
+    "SMS_BASE_URL",
+    "SMS_STATUS_CALLBACK_URL",
+    "SMS_PHONE_FORMAT",
+    "PROMO_WEBHOOK_SECRET"
+  ],
+  "hooks": [],
+  "events": {
+    "emits": [
+      "sms.delivered",
+      "sms.failed"
+    ],
+    "listens": []
+  },
+  "guide": "guide.md",
+  "ui": "ui.json"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../module.schema.json",
+  "id": "simulator",
+  "version": "1.0.0",
+  "title": "Campaign simulator",
+  "description": "Estimate SMS cost, discount cost, subsidised revenue and break-even before sending.",
+  "dependsOn": [
+    "analytics",
+    "campaigns"
+  ],
+  "tables": [],
+  "tasks": [],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/simulate",
+      "auth": "admin",
+      "permission": "promo.marketing"
+    }
+  ],
+  "menu": [],
+  "env": [],
+  "hooks": [],
+  "events": {
+    "emits": [],
+    "listens": []
+  },
+  "guide": "guide.md",
+  "ui": "ui.json"
+}

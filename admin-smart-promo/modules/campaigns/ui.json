@@ -1,0 +1,341 @@
+{
+ "module": "campaigns",
+ "pages": [
+  {
+   "id": "campaigns",
+   "path": "/admin/promo/campaigns",
+   "title": {
+    "en": "Campaigns",
+    "fa": "کمپین‌ها"
+   },
+   "permission": "promo.view",
+   "blocks": [
+    {
+     "type": "table",
+     "source": "GET /campaigns",
+     "rowLink": "/admin/promo/campaigns/{id}",
+     "columns": [
+      {
+       "field": "name",
+       "label": {
+        "en": "Name",
+        "fa": "نام"
+       }
+      },
+      {
+       "field": "status",
+       "label": {
+        "en": "Status",
+        "fa": "وضعیت"
+       }
+      },
+      {
+       "field": "createdAt",
+       "label": {
+        "en": "Created",
+        "fa": "ساخته شده"
+       },
+       "format": "datetime"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "campaign-new",
+   "path": "/admin/promo/campaigns/new",
+   "title": {
+    "en": "New campaign",
+    "fa": "کمپین جدید"
+   },
+   "permission": "promo.marketing",
+   "blocks": [
+    {
+     "type": "form",
+     "title": {
+      "en": "Preview audience",
+      "fa": "پیش‌نمایش مخاطبان"
+     },
+     "submit": "POST /campaigns/preview",
+     "fields": [
+      {
+       "name": "audience",
+       "type": "json",
+       "label": {
+        "en": "Audience (JSON)",
+        "fa": "مخاطب (JSON)"
+       },
+       "default": {
+        "kind": "all"
+       }
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "title": {
+      "en": "Create draft",
+      "fa": "ساخت پیش‌نویس"
+     },
+     "submit": "POST /campaigns",
+     "fields": [
+      {
+       "name": "name",
+       "type": "text",
+       "label": {
+        "en": "Name",
+        "fa": "نام"
+       },
+       "required": true
+      },
+      {
+       "name": "config",
+       "type": "json",
+       "label": {
+        "en": "Campaign config (JSON)",
+        "fa": "تنظیمات کمپین (JSON)"
+       },
+       "required": true,
+       "default": {
+        "audience": {
+         "kind": "all"
+        },
+        "offer": {
+         "kind": "shipping_free"
+        },
+        "schedule": {
+         "tz": "Asia/Tehran",
+         "windows": [
+          {
+           "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+           ],
+           "start": "18:00",
+           "end": "22:00"
+          }
+         ]
+        },
+        "template": "{name} عزیز، {offer} با کد {code} فقط {window} تا {expiry} {link} {optout}",
+        "validUntil": 0,
+        "holdoutPercent": 10
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "campaign-detail",
+   "path": "/admin/promo/campaigns/{id}",
+   "title": {
+    "en": "Campaign",
+    "fa": "کمپین"
+   },
+   "permission": "promo.view",
+   "blocks": [
+    {
+     "type": "stats",
+     "source": "GET /campaigns/{id}/report",
+     "items": [
+      {
+       "label": {
+        "en": "Sent",
+        "fa": "ارسال شده"
+       },
+       "field": "sent"
+      },
+      {
+       "label": {
+        "en": "Delivered %",
+        "fa": "تحویل ٪"
+       },
+       "field": "deliveryRate"
+      },
+      {
+       "label": {
+        "en": "Codes used",
+        "fa": "کد استفاده شده"
+       },
+       "field": "codesRedeemed"
+      },
+      {
+       "label": {
+        "en": "Use rate %",
+        "fa": "نرخ استفاده ٪"
+       },
+       "field": "redemptionRate"
+      },
+      {
+       "label": {
+        "en": "Revenue from codes",
+        "fa": "فروش با کد"
+       },
+       "field": "revenueFromCodes"
+      },
+      {
+       "label": {
+        "en": "Discount given",
+        "fa": "تخفیف داده شده"
+       },
+       "field": "discountGiven"
+      },
+      {
+       "label": {
+        "en": "SMS cost",
+        "fa": "هزینه پیامک"
+       },
+       "field": "smsCost"
+      },
+      {
+       "label": {
+        "en": "ROI",
+        "fa": "بازگشت سرمایه"
+       },
+       "field": "roi"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "source": "GET /campaigns/{id}/report",
+     "title": {
+      "en": "Real uplift vs holdout (percentage points)",
+      "fa": "اثر واقعی نسبت به گروه شاهد (درصد)"
+     },
+     "items": [
+      {
+       "label": {
+        "en": "Lift",
+        "fa": "افزایش"
+       },
+       "field": "uplift.liftPoints"
+      },
+      {
+       "label": {
+        "en": "Significant",
+        "fa": "معنادار"
+       },
+       "field": "uplift.significant"
+      },
+      {
+       "label": {
+        "en": "Note",
+        "fa": "توضیح"
+       },
+       "field": "uplift.note"
+      }
+     ]
+    },
+    {
+     "type": "actions",
+     "actions": [
+      {
+       "label": {
+        "en": "Send test to my phone",
+        "fa": "ارسال آزمایشی به شماره من"
+       },
+       "submit": "POST /campaigns/{id}/test",
+       "fields": [
+        {
+         "name": "ownerPhone",
+         "type": "text",
+         "label": {
+          "en": "My phone",
+          "fa": "شماره من"
+         },
+         "required": true
+        }
+       ]
+      },
+      {
+       "label": {
+        "en": "Confirm and send",
+        "fa": "تأیید و ارسال"
+       },
+       "submit": "POST /campaigns/{id}/confirm",
+       "confirm": {
+        "en": "Send to all eligible recipients?",
+        "fa": "ارسال برای همه مخاطبان مجاز؟"
+       },
+       "fields": [
+        {
+         "name": "confirmRecipients",
+         "type": "number",
+         "label": {
+          "en": "Retype recipient count (large campaigns)",
+          "fa": "تعداد مخاطبان را دوباره بنویسید (کمپین بزرگ)"
+         }
+        }
+       ]
+      },
+      {
+       "label": {
+        "en": "Pause",
+        "fa": "توقف"
+       },
+       "submit": "POST /campaigns/{id}/pause"
+      },
+      {
+       "label": {
+        "en": "Resume",
+        "fa": "ادامه"
+       },
+       "submit": "POST /campaigns/{id}/resume"
+      },
+      {
+       "label": {
+        "en": "Cancel",
+        "fa": "لغو"
+       },
+       "submit": "POST /campaigns/{id}/cancel",
+       "confirm": {
+        "en": "Cancel? Unsent messages are dropped and their codes voided.",
+        "fa": "لغو شود؟ پیام‌های ارسال‌نشده حذف و کدهایشان باطل می‌شود."
+       }
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "source": "GET /campaigns/{id}/messages",
+     "columns": [
+      {
+       "field": "phone",
+       "label": {
+        "en": "Phone",
+        "fa": "شماره"
+       }
+      },
+      {
+       "field": "status",
+       "label": {
+        "en": "Status",
+        "fa": "وضعیت"
+       }
+      },
+      {
+       "field": "variant",
+       "label": {
+        "en": "Variant",
+        "fa": "نسخه"
+       }
+      },
+      {
+       "field": "errorDetail",
+       "label": {
+        "en": "Detail",
+        "fa": "توضیح"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

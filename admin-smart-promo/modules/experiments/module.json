@@ -1,0 +1,22 @@
+{
+  "$schema": "../module.schema.json",
+  "id": "experiments",
+  "version": "1.0.0",
+  "title": "Holdout & A/B tests",
+  "description": "Deterministic holdout and A/B assignment, uplift with confidence interval, variant comparison in the campaign report.",
+  "dependsOn": [
+    "campaigns"
+  ],
+  "tables": [],
+  "tasks": [],
+  "routes": [],
+  "menu": [],
+  "env": [],
+  "hooks": [],
+  "events": {
+    "emits": [],
+    "listens": []
+  },
+  "guide": "guide.md",
+  "ui": "ui.json"
+}
